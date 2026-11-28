@@ -1,6 +1,6 @@
 # HyperX Alloy Origins 65 — Rust Lighting Driver & CLI (`origins65`)
 
-Pure-Rust Linux lighting driver library and CLI for the HyperX Alloy Origins 65 keyboard (`03f0:038f`), ported faithfully from the reference Python implementation in `tools/origins65.py` and `tools/o65/`.
+Pure-Rust Linux lighting driver library and CLI for the HyperX Alloy Origins 65 keyboard (`03f0:038f`), ported faithfully from a reference Python implementation (kept out of the repository).
 
 ## Architecture
 
@@ -48,7 +48,7 @@ The binary is placed at `./target/release/origins65`.
 
 ## Running Tests & Parity Checks
 
-The integration test suite in `driver/tests/parity.rs` runs `driver/scripts/dump_reference.py` against the Python reference implementation in `tools/` and checks:
+The integration test suite in `driver/tests/parity.rs` runs `driver/scripts/dump_reference.py` against the Python reference implementation in `tools/`. Both are private and git-ignored, so on a fresh clone the parity tests skip themselves. With them checked out locally, the tests check:
 
 - Exact 69-key layout and CLI `effects` listing parity.
 - Exact frame-by-frame, channel-by-channel `render_sync_frames` parity across 32 deterministic configurations (all deterministic effects, angles, directions, key masks, opacities, multi-layer stacks, frame-count fitting, and brightness scaling).

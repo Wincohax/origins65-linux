@@ -58,8 +58,17 @@ struct ReferenceDump {
     protocol: RefProtocol,
 }
 
-fn load_reference() -> ReferenceDump {
+/// Runs the private Python reference (`driver/scripts/dump_reference.py` and `tools/`, kept out of
+/// git). Returns `None` when it is not checked out locally, so the parity tests are skipped.
+fn load_reference() -> Option<ReferenceDump> {
     let script = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("scripts/dump_reference.py");
+    if !script.exists() {
+        eprintln!(
+            "skipping: Python reference {} not present",
+            script.display()
+        );
+        return None;
+    }
     let output = Command::new("python3")
         .arg(&script)
         .output()
@@ -69,7 +78,7 @@ fn load_reference() -> ReferenceDump {
         "dump_reference.py failed:\n{}",
         String::from_utf8_lossy(&output.stderr)
     );
-    serde_json::from_slice(&output.stdout).expect("failed to parse dump_reference.py JSON")
+    Some(serde_json::from_slice(&output.stdout).expect("failed to parse dump_reference.py JSON"))
 }
 
 struct MockTransport {
@@ -144,7 +153,9 @@ impl Transport for MockTransport {
 
 #[test]
 fn layout_matches_python_exactly() {
-    let reference = load_reference();
+    let Some(reference) = load_reference() else {
+        return;
+    };
     assert_eq!(KEYS.len(), reference.keys.len());
     for (rust_k, py_k) in KEYS.iter().zip(reference.keys.iter()) {
         assert_eq!(rust_k.name, py_k.name);
@@ -157,7 +168,9 @@ fn layout_matches_python_exactly() {
 
 #[test]
 fn effects_cli_listing_matches_python_exactly() {
-    let reference = load_reference();
+    let Some(reference) = load_reference() else {
+        return;
+    };
     let rust_lines: Vec<String> = EffectKind::ALL
         .into_iter()
         .map(|kind| {
@@ -185,7 +198,9 @@ fn effects_cli_listing_matches_python_exactly() {
 
 #[test]
 fn deterministic_render_sync_frames_exact_parity() {
-    let reference = load_reference();
+    let Some(reference) = load_reference() else {
+        return;
+    };
     assert!(
         reference.deterministic_cases.len() >= 30,
         "expected >= 30 deterministic parity configs"
@@ -325,7 +340,9 @@ fn random_effects_structural_checks() {
 
 #[test]
 fn protocol_packet_bytes_match_python_exactly() {
-    let reference = load_reference();
+    let Some(reference) = load_reference() else {
+        return;
+    };
     let proto = &reference.protocol;
 
     // 1. Direct frame
