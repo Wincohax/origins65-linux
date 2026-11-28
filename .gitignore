@@ -5,3 +5,6 @@ __pycache__/
 /HyperX_NGENUITY_Installer/
 # T3 Code project assets
 /assets/
+# Python reference implementation and its parity dump script: kept private, local only
+/tools/
+/driver/scripts/

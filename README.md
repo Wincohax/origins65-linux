@@ -127,5 +127,5 @@ Origins 65 Lighting is free software: you can redistribute it and/or modify it u
 [GNU General Public License](LICENSE), version 3 or (at your option) any later version. It comes with
 no warranty.
 
-The license covers everything in this repository: the driver, the command-line tool, the desktop app
-and the Python reference tools.
+The license covers everything in this repository: the driver, the command-line tool and the desktop
+app.
