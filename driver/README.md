@@ -1,6 +1,6 @@
 # HyperX Alloy Origins 65 — Rust Lighting Driver & CLI (`origins65`)
 
-Pure-Rust Linux lighting driver library and CLI for the HyperX Alloy Origins 65 keyboard (`03f0:038f`), ported faithfully from the reference Python implementation in `tools/origins65.py` and `tools/o65/`.
+Pure-Rust Linux lighting driver library and CLI for the HyperX Alloy Origins 65 keyboard (`03f0:038f`), ported faithfully from a reference Python implementation (kept out of the repository).
 
 ## Architecture
 
@@ -12,7 +12,7 @@ Pure-Rust Linux lighting driver library and CLI for the HyperX Alloy Origins 65 
 - **`driver/src/device.rs`**: Origins 65 USB/HID command protocol over a mockable `Transport` trait, with `NusbTransport` (`nusb` 0.1 pure-Rust usbfs control transfers on USB interface 3 + non-blocking `/dev/hidraw*` polling on interface 1 for ACKs, key events, and Fn brightness notifications).
 - **`driver/src/core.rs`**: Origins Core (TKL) protocol over a mockable `HidTransport` (hidraw on interface 2). Experimental: written from NGENUITY, not yet tried on hardware; see `docs/origins-core-protocol.md`.
 - **`driver/src/keyboard.rs`**: the `Keyboard` trait both drivers implement, plus `open_keyboard` / `detect_model`.
-- **`driver/src/main.rs`**: Drop-in `clap` CLI replacement for `tools/origins65.py`; `--model` overrides detection.
+- **`driver/src/main.rs`**: Drop-in `clap` CLI replacement for the Python reference CLI; `--model` overrides detection.
 
 ## Building
 
@@ -53,7 +53,7 @@ The binary is placed at `./target/release/origins65`.
 
 ## Running Tests & Parity Checks
 
-The integration test suite in `driver/tests/parity.rs` runs `driver/scripts/dump_reference.py` against the Python reference implementation in `tools/` and checks:
+The integration test suite in `driver/tests/parity.rs` runs `driver/scripts/dump_reference.py` against the Python reference implementation in `tools/`. Both are private and git-ignored, so on a fresh clone the parity tests skip themselves. With them checked out locally, the tests check:
 
 - Exact 69-key layout and CLI `effects` listing parity.
 - Exact frame-by-frame, channel-by-channel `render_sync_frames` parity across 32 deterministic configurations (all deterministic effects, angles, directions, key masks, opacities, multi-layer stacks, frame-count fitting, and brightness scaling).
